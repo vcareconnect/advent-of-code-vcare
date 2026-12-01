@@ -1,18 +1,19 @@
-use std::{fs::read_to_string, process::exit};
 use std::collections::HashMap;
+use tools::read_file_contents;
 
 fn main() {
     // let input_path: &str = "example_input";
     let input_path: &str = "puzzel_input";
-    let file_content = match read_file(input_path) {
-        Ok(content) => content,
-        Err(_) => unreachable!()
-    };
-    let text_lines: Vec<&str> = file_content.split('\n').collect();
-    let mut numbers_map = HashMap::new();
+    let text_lines: Vec<String> = read_file_contents(input_path);
+    // let file_content = match read_file(input_path) {
+    //     Ok(content) => content,
+    //     Err(_) => unreachable!()
+    // };
+    // let text_lines: Vec<&str> = file_content.split('\n').collect();
+    let mut numbers_map: HashMap<String, i32> = HashMap::new();
     let mut count_vec: Vec<_>;
     for number in text_lines {
-        if !numbers_map.contains_key(number){
+        if !numbers_map.contains_key(&number){
             numbers_map.insert(
                 number,
                 1
@@ -50,12 +51,3 @@ fn main() {
     println!("part b: {running_multiplier}");
 }
 
-fn read_file(path: &str) -> Result<String, std::io::Error>{
-    match read_to_string(path) {
-        Ok(content) => Ok(content),
-        Err(err) => {
-            eprintln!("Error read file from path {}: {}", path, err);
-            exit(1)
-        }
-    }
-}
