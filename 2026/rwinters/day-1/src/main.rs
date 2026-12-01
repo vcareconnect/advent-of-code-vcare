@@ -22,7 +22,6 @@ fn main() {
     println!("part a: {running_multiplier}");
 
     count_vec.sort_by(|b, a| b.1.cmp(a.1));
-    println!("{:?}", count_vec);
     let mut count = 0;
     let max = 3;
     let mut running_multiplier = 1;
