@@ -1,4 +1,5 @@
 use std::{fs::read_to_string, process::exit};
+use std::collections::HashMap;
 
 pub fn read_file_contents(path: &str) -> Vec<String> {
     let file_content = match read_file(path) {
@@ -16,4 +17,19 @@ pub fn read_file(path: &str) -> Result<String, std::io::Error> {
             exit(1)
         }
     }
+}
+
+pub fn count_occurences(text_lines: Vec<String>) -> HashMap<String, i32>{
+    let mut numbers_map: HashMap<String, i32> = HashMap::new();
+    for number in text_lines {
+        if !numbers_map.contains_key(&number){
+            numbers_map.insert(
+                number,
+                1
+            );
+        } else {
+            numbers_map.entry(number).and_modify(|amount| *amount += 1).or_insert(1);
+        };
+    }
+    return numbers_map
 }

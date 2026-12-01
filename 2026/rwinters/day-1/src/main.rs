@@ -1,28 +1,13 @@
 use std::collections::HashMap;
-use tools::read_file_contents;
+use tools;
 
 fn main() {
     // let input_path: &str = "example_input";
-    let input_path: &str = "puzzel_input";
-    let text_lines: Vec<String> = read_file_contents(input_path);
-    // let file_content = match read_file(input_path) {
-    //     Ok(content) => content,
-    //     Err(_) => unreachable!()
-    // };
-    // let text_lines: Vec<&str> = file_content.split('\n').collect();
-    let mut numbers_map: HashMap<String, i32> = HashMap::new();
-    let mut count_vec: Vec<_>;
-    for number in text_lines {
-        if !numbers_map.contains_key(&number){
-            numbers_map.insert(
-                number,
-                1
-            );
-        } else {
-            numbers_map.entry(number).and_modify(|amount| *amount += 1).or_insert(1);
-        };
-    }
-    count_vec = numbers_map.iter().collect();
+    let input_path: &str = "2026/rwinters/day-1/puzzel_input";
+    let text_lines: Vec<String> = tools::read_file_contents(input_path);
+    let numbers_map: HashMap<String, i32> = tools::count_occurences(text_lines);
+    let mut count_vec: Vec<_> = numbers_map.iter().collect();
+    
     count_vec.sort_by(|a, b| b.1.cmp(a.1));
     let mut count = 0;
     let max = 3;

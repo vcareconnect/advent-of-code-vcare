@@ -1,8 +1,12 @@
 .clj-kondo/
 .lsp/
+.vscode
 
 # Rust
 /target
 **/target
 .cargo/
 *.rs.bk
+Cargo.lock
+**Cargo.toml
+2026/rwinters/day-1/Cargo.toml
