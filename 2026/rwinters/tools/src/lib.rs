@@ -7,6 +7,7 @@ pub fn read_file_contents(path: &str) -> Vec<String> {
         Err(_) => unreachable!()
     };
     file_content.split('\n').map(|s| s.to_string()).collect()
+
 }
 
 pub fn read_file(path: &str) -> Result<String, std::io::Error> {
