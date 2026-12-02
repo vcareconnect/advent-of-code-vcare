@@ -34,8 +34,6 @@ fn main() {
     total_steps += 5 + 6 * (y_occurences - 1); // y occured zero times, 5 steps were counted anyway (-1 case 5 + 6 * -1 = -1) yet the answer was right :)
     total_steps += 5 + 6 * (o_occurences - 1);
     println!("Number of steps taken (part b) {total_steps}");
-
-
 }
 
 fn get_steps_to_next_pos(color_order: &Vec<&str>, target_letter: &str, mut current_pos: i32) -> (i32, i32) {
