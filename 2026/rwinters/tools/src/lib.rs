@@ -1,11 +1,10 @@
 use std::{fs::read_to_string, process::exit};
 use std::collections::HashMap;
 
-#[derive(Debug)]
-#[derive(Clone)]
-pub struct Coordinate{
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Coordinate {
     pub x: i32,
-    pub y: i32
+    pub y: i32,
 }
 
 pub fn read_file_contents(path: &str) -> Vec<String> {

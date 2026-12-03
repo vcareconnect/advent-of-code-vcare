@@ -9,7 +9,7 @@ struct RotatedDistance{
 }
 
 fn main() {
-    // let input_path: &str = "2026/rwinters/day-3/example_input_1";
+    let input_path: &str = "2026/rwinters/day-3/example_input_1";
     let input_path: &str = "2026/rwinters/day-3/puzzel_input";
     let text_lines: Vec<String> = tools::read_file_contents(input_path);
     let coordinates: Vec<tools::Coordinate> = get_tree_coordinates(&text_lines);
