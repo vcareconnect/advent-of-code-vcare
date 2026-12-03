@@ -7,5 +7,3 @@
 **/target
 .cargo/
 *.rs.bk
-Cargo.lock
-Cargo.toml
