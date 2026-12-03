@@ -4,8 +4,8 @@ use std::collections::HashMap;
 #[derive(Debug)]
 #[derive(Clone)]
 pub struct Coordinate{
-    pub x: u32,
-    pub y: u32
+    pub x: i32,
+    pub y: i32
 }
 
 pub fn read_file_contents(path: &str) -> Vec<String> {
