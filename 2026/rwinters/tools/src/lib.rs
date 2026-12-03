@@ -1,6 +1,13 @@
 use std::{fs::read_to_string, process::exit};
 use std::collections::HashMap;
 
+#[derive(Debug)]
+#[derive(Clone)]
+pub struct Coordinate{
+    pub x: u32,
+    pub y: u32
+}
+
 pub fn read_file_contents(path: &str) -> Vec<String> {
     let file_content = match read_file(path) {
         Ok(content) => content,
@@ -33,4 +40,8 @@ pub fn count_occurences(text_lines: Vec<String>) -> HashMap<String, i32>{
         };
     }
     return numbers_map
+}
+
+pub fn split_string_to_vec_string(text: &String) -> Vec<String> {
+    return Vec::from_iter(text.split("").map(String::from))
 }
