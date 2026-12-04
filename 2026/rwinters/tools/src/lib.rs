@@ -1,5 +1,6 @@
 use std::{fs::read_to_string, process::exit};
 use std::collections::HashMap;
+use itertools::Itertools;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Coordinate {
@@ -43,4 +44,16 @@ pub fn count_occurences(text_lines: Vec<String>) -> HashMap<String, i32>{
 
 pub fn split_string_to_vec_string(text: &String) -> Vec<String> {
     return Vec::from_iter(text.split("").map(String::from))
+}
+
+pub fn variations_up_to_length<T>(items: &[T]) -> impl Iterator<Item = Vec<&T>> {
+    (1..=items.len()).flat_map(|n| {
+        std::iter::repeat(items.iter()).take(n).multi_cartesian_product()
+    })
+}
+
+pub fn variations_from_length_down<T>(items: &[T]) -> impl Iterator<Item = Vec<&T>> {
+    (1..=items.len()).rev().flat_map(|n| {
+        std::iter::repeat(items.iter()).take(n).multi_cartesian_product()
+    })
 }
