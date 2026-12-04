@@ -17,5 +17,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "day-3"
+version = "0.1.0"
+dependencies = [
+ "tools",
+]
+
+[[package]]
+name = "day-4"
+version = "0.1.0"
+dependencies = [
+ "tools",
+]
+
+[[package]]
+name = "rwinters"
+version = "0.1.0"
+dependencies = [
+ "tools",
+]
+
+[[package]]
 name = "tools"
 version = "0.1.0"
