@@ -16,7 +16,7 @@ fn get_min_instructions_repeated(line: &String) -> i32 {
     let first_char = characters[0];
     let repitition_size = characters[1..].iter().position(|&c| c == first_char).unwrap_or(characters.len()) + 1;
 
-    println!()
+    println!();
 
     return 0;
 }

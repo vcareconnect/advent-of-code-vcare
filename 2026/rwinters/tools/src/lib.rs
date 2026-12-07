@@ -57,3 +57,7 @@ pub fn variations_from_length_down<T>(items: &[T]) -> impl Iterator<Item = Vec<&
         std::iter::repeat(items.iter()).take(n).multi_cartesian_product()
     })
 }
+
+pub fn variations_of_length<T>(items: &[T], n: usize) -> impl Iterator<Item = Vec<&T>> {
+    std::iter::repeat(items.iter()).take(n).multi_cartesian_product()
+}
